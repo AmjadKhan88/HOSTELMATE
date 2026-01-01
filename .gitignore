@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# builds
+dist/
+build/
+.expo/
+.expo-shared/
+web-build/
+*.tsbuildinfo
+
+# native
+android/
+ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+*.ipa
+*.aab
+*.apk
+
+# uploads / local storage
+uploads/
+!apps/backend/uploads/.gitkeep
+
+# logs / coverage
+logs/
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# editor / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# misc
+.expo-probe/
+
+# temp scripts
+.tmp-*
