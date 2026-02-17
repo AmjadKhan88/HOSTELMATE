@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "HostelMate",
+    "slug": "hostelmate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "hostelmate",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.hostelmate.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "HostelMate uses the camera to scan invitation QR codes.",
+        "NSPhotoLibraryUsageDescription": "HostelMate lets you attach receipt photos to hostel expenses.",
+        "NSPhotoLibraryAddUsageDescription": "HostelMate can save receipts you capture to your photo library."
+      }
+    },
+    "android": {
+      "package": "app.hostelmate.mobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6C4EF6"
+      },
+      "permissions": ["CAMERA", "POST_NOTIFICATIONS", "READ_MEDIA_IMAGES"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "HostelMate",
+      "shortName": "HostelMate",
+      "themeColor": "#6C4EF6",
+      "backgroundColor": "#F7F5FF"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#6C4EF6",
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow HostelMate to attach receipt photos and update your avatar.",
+          "cameraPermission": "Allow HostelMate to photograph receipts."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow HostelMate to scan invitation QR codes.",
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F5FF",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 192,
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {}
+    }
+  }
+}
