@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "82bd79c1-cd12-4e92-ad06-97c54e48b3d2"
+      }
+    },
+    "android": {
+      "package": "com.amjad.engineer.pro.hostelmate"
+    }
+  }
+}

@@ -90,8 +90,8 @@ function StatBox({
   caption?: string;
 }) {
   return (
-    <View className="flex-1 rounded-[20px] border border-line/80 bg-white p-3.5">
-      <View className="flex-col md:flex-row items-center justify-between">
+    <View className="basis-[47%] grow rounded-[20px] border border-line/80 bg-white p-3.5">
+      <View className="flex-row items-center justify-between">
         <View
           className="h-8 w-8 items-center justify-center rounded-[11px]"
           style={{ backgroundColor: background }}
@@ -106,7 +106,7 @@ function StatBox({
         variant="bodyStrong"
         numberOfLines={1}
         adjustsFontSizeToFit
-        className="text-center mt-3 text-[16px] md:text-start"
+        className="mt-3 text-[16px]"
       >
         {value}
       </AppText>
@@ -225,7 +225,7 @@ export default function WalletScreen() {
         />
       </View>
 
-      <View className="mt-4 flex-row gap-2.5 px-5" style={{ flexWrap: 'wrap' }}>
+      <View className="mt-4 flex-row flex-wrap gap-2.5 px-5">
         {isAdmin ? (
           <>
             <WalletAction
@@ -286,7 +286,7 @@ export default function WalletScreen() {
         </View>
       ) : null}
 
-      <View className="mt-6 flex flex-wrap gap-2.5 px-5">
+      <View className="mt-6 flex-row  gap-2.5 px-5" style={{ flexWrap: 'wrap' }}>
         <StatBox
           label="Money in"
           value={formatMoney(wallet.contributionsMinor, currency)}
