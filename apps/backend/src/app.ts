@@ -68,17 +68,20 @@ export function createApp() {
     }),
   );
 
-  app.get('/api/health', asyncHandler(async (_req, res) => {
-    const db = await databaseStatus();
-    res.status(db === 'connected' ? 200 : 503).json({
-      data: {
-        status: db === 'connected' ? 'ok' : 'degraded',
-        db,
-        uptime: Math.round(process.uptime()),
-        timestamp: new Date().toISOString(),
-      },
-    });
-  }));
+  app.get(
+    '/api/health',
+    asyncHandler(async (_req, res) => {
+      const db = await databaseStatus();
+      res.status(db === 'connected' ? 200 : 503).json({
+        data: {
+          status: db === 'connected' ? 'ok' : 'degraded',
+          db,
+          uptime: Math.round(process.uptime()),
+          timestamp: new Date().toISOString(),
+        },
+      });
+    }),
+  );
 
   app.use('/api', globalLimiter, routes);
 
