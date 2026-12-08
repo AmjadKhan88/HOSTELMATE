@@ -21,12 +21,12 @@ export function BalanceCard({
   const currency = wallet.currency;
 
   return (
-    <View className={`overflow-hidden rounded-[30px] p-3 ${className ?? ''}`} style={shadows.float}>
+    <View className={`overflow-hidden rounded-[30px] ${className ?? ''}`} style={shadows.float}>
       <LinearGradient
         colors={['#22194C', '#352276', '#5A3CD7']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        className="p-5"
+        className="p-8"
       >
         <View className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/8" />
         <View className="absolute -bottom-20 -left-12 h-52 w-52 rounded-full bg-primary-soft/20" />
