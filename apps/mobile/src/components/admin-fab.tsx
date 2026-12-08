@@ -32,15 +32,15 @@ export function AdminFab({
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel="Add a transaction"
-        className="flex-row items-center gap-2 active:opacity-90"
+        className="flex-row items-center active:opacity-90"
         style={shadows.float}
       >
         <LinearGradient
           colors={['#7B5DFF', '#5A3BE0']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          className="h-[58px] w-[58px] flex-row items-center justify-center gap-1.5 rounded-full p-6"
-          style={{ borderRadius: '50%', padding: '5px 7px' }}
+          className="h-[58px] w-[58px] flex-row items-center justify-center rounded-full"
+          style={{ borderRadius: '50%', padding: '6px 10px' }}
         >
           <Ionicons name="add" size={28} color="#FFFFFF" />
         </LinearGradient>
