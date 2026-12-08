@@ -36,7 +36,7 @@ function invitationStatus(status: InvitationDTO['status']) {
 }
 
 function inviteDeepLink(code: string): string {
-  return `hostelmate://join/${code}`;
+  return `hostelmate-chi.vercel.app://join/${code}`;
 }
 
 export default function InvitationsScreen() {
@@ -165,8 +165,8 @@ export default function InvitationsScreen() {
         <View className="mt-3 flex-row items-center gap-2 border-t border-line/80 pt-3">
           <Ionicons name="shield-checkmark-outline" size={13} color={palette.success} />
           <AppText variant="caption" tone="muted" className="flex-1 text-[10px]">
-            Approved members can see the hostel wallet immediately. You can revoke any invite at
-            any time.
+            Approved members can see the hostel wallet immediately. You can revoke any invite at any
+            time.
           </AppText>
         </View>
       </View>
@@ -199,7 +199,11 @@ export default function InvitationsScreen() {
                   className="mt-3 flex-row items-center justify-between rounded-[16px] border border-dashed border-primary/25 bg-primary-wash px-4 py-3 active:opacity-70"
                 >
                   <View>
-                    <AppText variant="caption" tone="muted" className="text-[9px] uppercase tracking-[0.8px]">
+                    <AppText
+                      variant="caption"
+                      tone="muted"
+                      className="text-[9px] uppercase tracking-[0.8px]"
+                    >
                       Invite code
                     </AppText>
                     <AppText variant="heading" tone="primary" className="mt-0.5 tracking-[2px]">
@@ -215,7 +219,8 @@ export default function InvitationsScreen() {
                   <View className="flex-row items-center gap-1.5">
                     <Ionicons name="person-add-outline" size={12} color={palette.inkFaint} />
                     <AppText variant="caption" tone="faint" className="text-[10px]">
-                      {invite.uses} of {invite.maxUses} used · by {invite.createdBy?.name ?? 'admin'}
+                      {invite.uses} of {invite.maxUses} used · by{' '}
+                      {invite.createdBy?.name ?? 'admin'}
                     </AppText>
                   </View>
                   <View className="flex-row items-center gap-3">
@@ -232,7 +237,10 @@ export default function InvitationsScreen() {
                       <Ionicons name="share-outline" size={17} color={palette.primary} />
                     </Pressable>
                     {active && can('inviteMembers') ? (
-                      <Pressable onPress={() => setRevokeTarget(invite)} className="active:opacity-60">
+                      <Pressable
+                        onPress={() => setRevokeTarget(invite)}
+                        className="active:opacity-60"
+                      >
                         <Ionicons name="trash-outline" size={16} color={palette.danger} />
                       </Pressable>
                     ) : null}
@@ -295,9 +303,19 @@ export default function InvitationsScreen() {
           <View className="flex-row gap-2">
             {(
               [
-                { value: 'MEMBER', label: 'Member', description: 'Can submit payments and view records' },
+                {
+                  value: 'MEMBER',
+                  label: 'Member',
+                  description: 'Can submit payments and view records',
+                },
                 ...(isOwner
-                  ? [{ value: 'ADMIN', label: 'Admin', description: 'Can manage the hostel wallet' }]
+                  ? [
+                      {
+                        value: 'ADMIN',
+                        label: 'Admin',
+                        description: 'Can manage the hostel wallet',
+                      },
+                    ]
                   : []),
               ] as Array<{ value: 'MEMBER' | 'ADMIN'; label: string; description: string }>
             ).map((option) => {
@@ -314,7 +332,11 @@ export default function InvitationsScreen() {
                   <AppText variant="captionStrong" tone={active ? 'primary' : 'default'}>
                     {option.label}
                   </AppText>
-                  <AppText variant="caption" tone={mutedTone(active)} className="mt-1 text-[10px] leading-[14px]">
+                  <AppText
+                    variant="caption"
+                    tone={mutedTone(active)}
+                    className="mt-1 text-[10px] leading-[14px]"
+                  >
                     {option.description}
                   </AppText>
                 </Pressable>
@@ -342,7 +364,11 @@ export default function InvitationsScreen() {
                     active ? 'border-primary bg-primary-pale' : 'border-line bg-white',
                   )}
                 >
-                  <AppText variant="captionStrong" tone={active ? 'primary' : 'muted'} className="text-[11px]">
+                  <AppText
+                    variant="captionStrong"
+                    tone={active ? 'primary' : 'muted'}
+                    className="text-[11px]"
+                  >
                     {days === 1 ? '1 day' : `${days} days`}
                   </AppText>
                 </Pressable>
@@ -365,7 +391,11 @@ export default function InvitationsScreen() {
                     active ? 'border-primary bg-primary-pale' : 'border-line bg-white',
                   )}
                 >
-                  <AppText variant="captionStrong" tone={active ? 'primary' : 'muted'} className="text-[11px]">
+                  <AppText
+                    variant="captionStrong"
+                    tone={active ? 'primary' : 'muted'}
+                    className="text-[11px]"
+                  >
                     {uses}
                   </AppText>
                 </Pressable>
@@ -397,7 +427,11 @@ export default function InvitationsScreen() {
           setCreated(null);
         }}
         title="Invite QR code"
-        subtitle={qrInvite ? `${qrInvite.role === 'ADMIN' ? 'Admin' : 'Member'} invite · ${qrInvite.code}` : undefined}
+        subtitle={
+          qrInvite
+            ? `${qrInvite.role === 'ADMIN' ? 'Admin' : 'Member'} invite · ${qrInvite.code}`
+            : undefined
+        }
       >
         {qrInvite ? (
           <View className="items-center">
@@ -437,7 +471,8 @@ export default function InvitationsScreen() {
               />
             </View>
             <AppText variant="caption" tone="faint" align="center" className="mt-3 text-[10px]">
-              {qrInvite.uses} of {qrInvite.maxUses} uses · expires {formatDateShort(qrInvite.expiresAt)}
+              {qrInvite.uses} of {qrInvite.maxUses} uses · expires{' '}
+              {formatDateShort(qrInvite.expiresAt)}
             </AppText>
             {created ? (
               <Button

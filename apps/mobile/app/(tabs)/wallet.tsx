@@ -21,12 +21,7 @@ import {
   SectionHeader,
 } from '@/components/ui/layout';
 import { BalanceCard } from '@/components/balance-card';
-import {
-  useDashboard,
-  usePeriods,
-  useWallet,
-  useWalletVerification,
-} from '@/hooks/queries';
+import { useDashboard, usePeriods, useWallet, useWalletVerification } from '@/hooks/queries';
 import { useActiveGroup } from '@/hooks/useGroup';
 import { palette } from '@/theme/palette';
 import { cn } from '@/lib/utils';
@@ -68,7 +63,11 @@ function WalletAction({
           color={isPrimary ? '#FFFFFF' : isDanger ? palette.danger : palette.primary}
         />
       </View>
-      <AppText variant="captionStrong" tone={isPrimary ? 'white' : isDanger ? 'danger' : 'default'} className="flex-1 text-[12px]">
+      <AppText
+        variant="captionStrong"
+        tone={isPrimary ? 'white' : isDanger ? 'danger' : 'default'}
+        className="flex-1 text-[12px]"
+      >
         {label}
       </AppText>
     </Pressable>
@@ -92,15 +91,23 @@ function StatBox({
 }) {
   return (
     <View className="flex-1 rounded-[20px] border border-line/80 bg-white p-3.5">
-      <View className="flex-row items-center justify-between">
-        <View className="h-8 w-8 items-center justify-center rounded-[11px]" style={{ backgroundColor: background }}>
+      <View className="flex-col md:flex-row items-center justify-between">
+        <View
+          className="h-8 w-8 items-center justify-center rounded-[11px]"
+          style={{ backgroundColor: background }}
+        >
           <Ionicons name={icon} size={15} color={color} />
         </View>
         <AppText variant="caption" tone="faint" className="text-[9px] uppercase tracking-[0.5px]">
           {label}
         </AppText>
       </View>
-      <AppText variant="bodyStrong" numberOfLines={1} adjustsFontSizeToFit className="mt-3 text-[16px]">
+      <AppText
+        variant="bodyStrong"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        className="text-center mt-3 text-[16px] md:text-start"
+      >
         {value}
       </AppText>
       {caption ? (
@@ -130,11 +137,7 @@ export default function WalletScreen() {
   const refresh = async () => {
     setRefreshing(true);
     try {
-      await Promise.all([
-        walletQuery.refetch(),
-        dashboardQuery.refetch(),
-        periodsQuery.refetch(),
-      ]);
+      await Promise.all([walletQuery.refetch(), dashboardQuery.refetch(), periodsQuery.refetch()]);
     } finally {
       setRefreshing(false);
     }
@@ -145,7 +148,11 @@ export default function WalletScreen() {
       <Screen scroll bottomPadding={128}>
         <View className="flex-row items-center justify-between px-5 pt-2">
           <View>
-            <AppText variant="caption" tone="primary" className="font-sans-bold uppercase tracking-[0.8px] text-[10px]">
+            <AppText
+              variant="caption"
+              tone="primary"
+              className="font-sans-bold uppercase tracking-[0.8px] text-[10px]"
+            >
               Hostel wallet
             </AppText>
             <AppText variant="display" className="mt-1">
@@ -191,7 +198,11 @@ export default function WalletScreen() {
     >
       <View className="flex-row items-center justify-between px-5 pt-2">
         <View>
-          <AppText variant="caption" tone="primary" className="font-sans-bold uppercase tracking-[0.8px] text-[10px]">
+          <AppText
+            variant="caption"
+            tone="primary"
+            className="font-sans-bold uppercase tracking-[0.8px] text-[10px]"
+          >
             Hostel wallet
           </AppText>
           <AppText variant="display" className="mt-1">
@@ -214,7 +225,7 @@ export default function WalletScreen() {
         />
       </View>
 
-      <View className="mt-4 flex-row flex-wrap gap-2.5 px-5">
+      <View className="mt-4 flex flex-wrap gap-2.5 px-5">
         {isAdmin ? (
           <>
             <WalletAction
@@ -232,9 +243,7 @@ export default function WalletScreen() {
               icon="options-outline"
               label="Adjust ledger"
               variant="danger"
-              onPress={() =>
-                isOwner ? router.push('/wallet/adjustment') : setVerifyVisible(true)
-              }
+              onPress={() => (isOwner ? router.push('/wallet/adjustment') : setVerifyVisible(true))}
             />
             <WalletAction
               icon="list-outline"
@@ -277,7 +286,7 @@ export default function WalletScreen() {
         </View>
       ) : null}
 
-      <View className="mt-6 flex-row flex-wrap gap-2.5 px-5">
+      <View className="mt-6 flex flex-wrap gap-2.5 px-5">
         <StatBox
           label="Money in"
           value={formatMoney(wallet.contributionsMinor, currency)}
@@ -308,9 +317,7 @@ export default function WalletScreen() {
           icon="time"
           color={palette.warning}
           background={palette.warningSoft}
-          caption={
-            wallet.pendingContributionsMinor > 0 ? 'Still to collect' : 'All settled'
-          }
+          caption={wallet.pendingContributionsMinor > 0 ? 'Still to collect' : 'All settled'}
         />
       </View>
 
