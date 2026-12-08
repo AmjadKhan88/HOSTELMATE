@@ -21,7 +21,7 @@ export function BalanceCard({
   const currency = wallet.currency;
 
   return (
-    <View className={`overflow-hidden rounded-[30px] ${className ?? ''}`} style={shadows.float}>
+    <View className={`overflow-hidden rounded-[30px] p-3 ${className ?? ''}`} style={shadows.float}>
       <LinearGradient
         colors={['#22194C', '#352276', '#5A3CD7']}
         start={{ x: 0, y: 0 }}
@@ -78,7 +78,12 @@ export function BalanceCard({
               <AppText variant="caption" className="text-[9px] text-white/55">
                 {monthIn === undefined ? 'Contributions' : 'This month in'}
               </AppText>
-              <AppText variant="captionStrong" tone="white" numberOfLines={1} className="text-[12px]">
+              <AppText
+                variant="captionStrong"
+                tone="white"
+                numberOfLines={1}
+                className="text-[12px]"
+              >
                 {hidden ? '••••' : formatMoney(monthIn ?? wallet.contributionsMinor, currency)}
               </AppText>
             </View>
@@ -91,7 +96,12 @@ export function BalanceCard({
               <AppText variant="caption" className="text-[9px] text-white/55">
                 {monthOut === undefined ? 'Expenses' : 'This month out'}
               </AppText>
-              <AppText variant="captionStrong" tone="white" numberOfLines={1} className="text-[12px]">
+              <AppText
+                variant="captionStrong"
+                tone="white"
+                numberOfLines={1}
+                className="text-[12px]"
+              >
                 {hidden ? '••••' : formatMoney(monthOut ?? wallet.expensesMinor, currency)}
               </AppText>
             </View>

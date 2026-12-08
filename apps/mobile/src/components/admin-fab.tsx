@@ -33,12 +33,12 @@ export function AdminFab({
           colors={['#7B5DFF', '#5A3BE0']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          className="h-[58px] flex-row items-center justify-center gap-1.5 rounded-full px-4"
+          className="h-[58px] w-[58px] flex items-center justify-center rounded-full p-4"
         >
           <Ionicons name="add" size={26} color="#FFFFFF" />
-          <AppText variant="captionStrong" tone="white" className="pr-1 text-[12px]">
+          {/* <AppText variant="captionStrong" tone="white" className="pr-1 text-[12px]">
             {label}
-          </AppText>
+          </AppText> */}
         </LinearGradient>
       </Pressable>
     </View>
