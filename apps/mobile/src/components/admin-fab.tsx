@@ -40,6 +40,7 @@ export function AdminFab({
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           className="h-[58px] w-[58px] flex-row items-center justify-center gap-1.5 rounded-full p-6"
+          style={{ borderRadius: '50%', padding: '5px 7px' }}
         >
           <Ionicons name="add" size={28} color="#FFFFFF" />
         </LinearGradient>
