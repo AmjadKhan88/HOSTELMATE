@@ -20,7 +20,13 @@ export function AdminFab({
   return (
     <View
       pointerEvents="box-none"
-      style={{ position: 'absolute', right: 18, bottom: insets.bottom + 86, zIndex: 20 }}
+      style={{
+        position: 'absolute',
+        borderRadius: 50,
+        right: 18,
+        bottom: insets.bottom + 86,
+        zIndex: 20,
+      }}
     >
       <Pressable
         onPress={onPress}
@@ -33,12 +39,9 @@ export function AdminFab({
           colors={['#7B5DFF', '#5A3BE0']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          className="h-[58px] w-[58px] flex items-center justify-center rounded-full p-4"
+          className="h-[58px] w-[58px] flex-row items-center justify-center gap-1.5 rounded-full p-6"
         >
-          <Ionicons name="add" size={26} color="#FFFFFF" />
-          {/* <AppText variant="captionStrong" tone="white" className="pr-1 text-[12px]">
-            {label}
-          </AppText> */}
+          <Ionicons name="add" size={28} color="#FFFFFF" />
         </LinearGradient>
       </Pressable>
     </View>
