@@ -36,7 +36,7 @@ function invitationStatus(status: InvitationDTO['status']) {
 }
 
 function inviteDeepLink(code: string): string {
-  return `hostelmate-chi.vercel.app://join/${code}`;
+  return `https://hostelmate-chi.vercel.app/join?code=${encodeURIComponent(code)}`;
 }
 
 export default function InvitationsScreen() {
