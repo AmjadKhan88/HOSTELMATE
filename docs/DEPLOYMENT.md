@@ -69,6 +69,9 @@ limits. Keep the MongoDB database private and create a least-privilege applicati
 - Set mobile `EXPO_PUBLIC_API_URL` to the deployed API origin, such as `https://<your-api>.vercel.app`.
   For a Vercel web deployment, configure that variable at build time as well. Native Android/iOS
   apps call the same API origin and do not require a separate backend deployment.
+- For the Vercel mobile web project, set the project root to `apps/mobile` and enable inclusion of
+  files outside that root (the app uses the root npm workspace). `apps/mobile/vercel.json` installs
+  from the workspace root, runs the Expo web export, and publishes the generated `dist` directory.
 
 ## Build and release preparation
 
