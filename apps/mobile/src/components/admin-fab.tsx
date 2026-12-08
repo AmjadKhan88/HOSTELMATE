@@ -39,8 +39,8 @@ export function AdminFab({
           colors={['#7B5DFF', '#5A3BE0']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          className="h-[58px] w-[58px] flex-row items-center justify-center rounded-full"
-          style={{ borderRadius: '50%', padding: '6px 12px' }}
+          className="h-[58px] flex-row items-center justify-center rounded-full"
+          style={{ borderRadius: '50%', padding: 8 }}
         >
           <Ionicons name="add" size={28} color="#FFFFFF" />
         </LinearGradient>

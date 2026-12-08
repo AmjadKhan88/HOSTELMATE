@@ -225,7 +225,7 @@ export default function WalletScreen() {
         />
       </View>
 
-      <View className="mt-4 flex flex-wrap gap-2.5 px-5">
+      <View className="mt-4 flex-row gap-2.5 px-5" style={{ flexWrap: 'wrap' }}>
         {isAdmin ? (
           <>
             <WalletAction
