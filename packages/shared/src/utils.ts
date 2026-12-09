@@ -51,11 +51,19 @@ export function formatRelativeTime(value: DateLike): string {
     ['hour', 3600],
     ['minute', 60],
   ];
-  const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
   for (const [unit, secondsInUnit] of units) {
     if (absSeconds >= secondsInUnit || unit === 'minute') {
       const amount = Math.round(diffMs / 1000 / secondsInUnit);
-      return formatter.format(amount, unit);
+      // Hermes versions bundled with some Android builds do not provide
+      // Intl.RelativeTimeFormat. Keep relative activity dates usable there.
+      if (typeof Intl.RelativeTimeFormat === 'function') {
+        return new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(amount, unit);
+      }
+
+      const value = Math.abs(amount);
+      const label = `${value} ${unit}${value === 1 ? '' : 's'}`;
+      if (amount === 0) return `this ${unit}`;
+      return amount < 0 ? `${label} ago` : `in ${label}`;
     }
   }
   return date.toISOString();
