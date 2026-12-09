@@ -80,6 +80,55 @@ limits. Keep the MongoDB database private and create a least-privilege applicati
 - Seed: `npm run seed` is for an empty development database only. Never run it against production.
 - Mobile: configure `EXPO_PUBLIC_API_URL` to the deployed API URL before EAS builds. Check `apps/mobile/eas.json`, app identifiers in `apps/mobile/app.json`, and signing credentials before building.
 - Set CORS to exact origins. Mobile native apps do not rely on browser CORS, but the web build does.
+
+### Mobile release builds (Android APK / iOS)
+
+The app is linked to the EAS project `@amjad.engineer.pro/hostelmate` in
+`apps/mobile/app.json`. Run EAS commands from `apps/mobile`, not from the repository root, and log in
+with an Expo account that owns the project:
+
+```bash
+cd apps/mobile
+npx eas-cli login
+```
+
+Build profiles are defined in `apps/mobile/eas.json`. `EXPO_PUBLIC_API_URL` is set per profile, so
+production builds do not depend on the git-ignored `.env` file being uploaded.
+
+Signed Android APK for direct installation (no Play Store required):
+
+```bash
+npx eas-cli build -p android --profile production-apk
+```
+
+The finished build page provides the APK download link. Users must enable "install unknown apps" for
+their browser or file manager. The EAS-managed keystore is the app signing key; back it up and never
+expose it.
+
+Android Play Store bundle:
+
+```bash
+npx eas-cli build -p android --profile production
+npx eas-cli submit -p android --profile production
+```
+
+iOS internal (ad hoc) install requires a paid Apple Developer account and registered device UDIDs:
+
+```bash
+npx eas-cli build -p ios --profile preview
+```
+
+iOS TestFlight / App Store release:
+
+```bash
+npx eas-cli build -p ios --profile production
+npx eas-cli submit -p ios --profile production
+```
+
+iOS builds run on EAS servers, so Windows can produce them. An unsigned `.ipa` cannot be installed
+directly on an iPhone; iOS always requires Apple signing. TestFlight is the recommended production
+route. Remote push additionally requires FCM V1 credentials for Android and an APNs key for iOS,
+configured with `npx eas-cli credentials`.
 - Configure MongoDB backups, Cloudinary storage policy, Resend sender/domain, Expo push credentials,
   provider alerts, and a contact responsible for incidents and restores.
 

@@ -2,12 +2,15 @@
   "expo": {
     "name": "HostelMate",
     "slug": "hostelmate",
+    "owner": "amjad.engineer.pro",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "hostelmate",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "app.hostelmate.mobile",
@@ -25,7 +28,11 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#6C4EF6"
       },
-      "permissions": ["CAMERA", "POST_NOTIFICATIONS", "READ_MEDIA_IMAGES"],
+      "permissions": [
+        "CAMERA",
+        "POST_NOTIFICATIONS",
+        "READ_MEDIA_IMAGES"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -70,14 +77,17 @@
           "imageWidth": 192,
           "resizeMode": "contain"
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
       "router": {},
-      "eas": {}
+      "eas": {
+        "projectId": "82bd79c1-cd12-4e92-ad06-97c54e48b3d2"
+      }
     }
   }
 }
